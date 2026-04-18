@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"             # Your browser hits localhost:8080
+    volumes:
+      - .:/var/www/html       # Your code folder → inside container
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+
+  php:
+    build: .                  # Uses your Dockerfile
+    volumes:
+      - .:/var/www/html       # Same code, shared with Nginx
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: shopcraft
+      MYSQL_USER: shopuser
+      MYSQL_PASSWORD: shoppass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql   # Data persists even if container restarts
+
+volumes:
+  mysql_data:
+  
