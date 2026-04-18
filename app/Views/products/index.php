@@ -6,14 +6,17 @@
 </head>
 <body>
     <h1><?= htmlspecialchars($title) ?></h1>
-    <ul>
-        <?php foreach ($products as $product): ?>
-            <li>
-                <strong><?= htmlspecialchars($product['name']) ?></strong>
-                — $<?= number_format($product['price'], 2) ?>
-            </li>
-        <?php endforeach; ?>
-    </ul>
+
+    <?php foreach ($products as $product): ?>
+        <div>
+            <h2><?= htmlspecialchars($product['name']) ?></h2>
+            <p><?= htmlspecialchars($product['category_name']) ?></p>
+            <p>$<?= number_format($product['price'], 2) ?></p>
+            <a href="/products/show?id=<?= $product['id'] ?>">View product →</a>
+        </div>
+        <hr>
+    <?php endforeach; ?>
+
     <a href="/">← Back home</a>
 </body>
 </html>

@@ -3,28 +3,41 @@
 namespace App\Controllers;
 
 use App\Core\Controller;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
+    private Product $product;
+
+    public function __construct()
+    {
+        $this->product = new Product();
+    }
+
     public function index(): void
     {
-        // Hardcoded for now — Phase 3 will pull this from the database
-        $products = [
-            ['id' => 1, 'name' => 'Wireless Headphones', 'price' => 79.99],
-            ['id' => 2, 'name' => 'Mechanical Keyboard',  'price' => 129.99],
-            ['id' => 3, 'name' => 'USB-C Hub',            'price' => 49.99],
-        ];
+        $products = $this->product->allWithCategory();
 
         $this->render('products/index', [
             'title'    => 'All Products',
-            'products' => $products
+            'products' => $products,
         ]);
     }
 
     public function show(): void
     {
+        $id = (int) ($_GET['id'] ?? 0);
+        $product = $this->product->findWithCategory($id);
+
+        if (!$product) {
+            http_response_code(404);
+            echo "<h1>Product not found</h1>";
+            return;
+        }
+
         $this->render('products/show', [
-            'title' => 'Product Detail'
+            'title'   => $product['name'],
+            'product' => $product,
         ]);
     }
 }
